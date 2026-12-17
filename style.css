@@ -147,3 +147,38 @@ img:hover, video:hover {
     scroll-behavior: auto;
   }
 }
+
+/* Smaller headings for each video */
+h3 {
+  margin-top: 28px;
+  color: #c25b8a;
+}
+
+/* Video on the left, text on the right (stacks on phones) */
+.side-by-side {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin: 12px 0 24px;
+}
+
+.side-by-side video {
+  flex-shrink: 0;
+  width: auto;
+  max-width: 50%;
+  max-height: 460px;
+}
+
+.side-by-side p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .side-by-side {
+    flex-direction: column;
+  }
+
+  .side-by-side video {
+    max-width: 100%;
+  }
+}
