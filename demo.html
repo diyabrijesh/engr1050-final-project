@@ -6,19 +6,25 @@
   <title>Team Buttons!</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="demo">
 
 <p><a href="index.html">Overview</a> | <a href="components.html">Components</a> | <a href="demo.html">Final demo</a></p>
 
-<h1>Final demo</h1>
+<h1>Final Demo</h1>
 
-<p>When the program starts, the Pico reads the arm's angle about 20 times a second and sets the fan's power in proportion to how far the arm is from 45 degrees. Success looks like the arm rising on its own and staying near 45 degrees with nobody touching it.</p>
+<p>When the program starts, the Pico watches the four buttons and reads the arm's angle from the potentiometer. One button starts the helicopter, one raises its target hover angle, one lowers it, and one stops it. While it runs, the Pico compares the arm's actual angle to the target and adjusts the motor's power through the transistor to close the gap. Success looks like every button doing its job: the helicopter starts and stops on command, and the arm moves up or down to follow the new target angle each time we press a button.</p>
 
-<!-- To add a video, upload the .mp4 to the media folder and put its name in src.
-     Or upload it to YouTube as Unlisted, click Share, then Embed, and paste that code here instead. -->
+<h2>Demo Walkthrough</h2>
+
+<p>In this video we walk through the full setup, press each button, and show how the helicopter responds.</p>
+
+<video src="media/proving%20buttons%20work.mp4" controls width="320"></video>
+
+<h2>Close-Up of the Arm</h2>
+
+<p>A closer look at the arm as it rises and settles at different hover angles.</p>
+
 <video src="media/demo.mp4" controls width="560"></video>
-
-<video src="media/proving%20buttons%20work.mp4" controls width="560"></video>
 
 </body>
 </html>
