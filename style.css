@@ -110,12 +110,15 @@ a:focus-visible {
 }
 
 .overview ul {
-  padding-left: 0;
-  list-style-position: inside;
+  text-align: left;
 }
 
 .overview li {
   margin-bottom: 10px;
+}
+
+.overview img {
+  margin-top: 20px;
 }
 
 /* Photos and videos: rounded, and lift a little when you hover */
