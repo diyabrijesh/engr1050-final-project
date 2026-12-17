@@ -19,11 +19,35 @@
 <img src="media/pot-mount.jpg" alt="The stand clamped under a lab bench with the arm hanging free." width="300">
 <img src="media/pot-wire-signal.jpg" alt="A jumper from the potentiometer's center pin to GP26." width="300">
 
+<p>In this video we move the arm by hand while Thonny prints the angle a few times a second, so you can see the reading change as the arm moves.</p>
+
+<video src="media/pot-calibration.mp4" controls width="560"></video>
+
 <h2>Transistor switch</h2>
 
 <p>The motor needs more current than a Pico pin can supply, so a transistor switches it on and off for the Pico. We tested the transistor on an LED first: the LED blinks once a second, driven only through the transistor.</p>
 
 <img src="media/transistor-step3-led.jpg" alt="The transistor test circuit, with the LED between the emitter and the negative rail." width="400">
+
+<p>Once the LED test worked, we connected the motor in its place. In this video we run the code from Thonny and show that the Pico can drive the motor through the transistor.</p>
+
+<video src="media/proving-motor-works.mp4" controls width="560"></video>
+
+<h2>Push buttons</h2>
+
+<p>Four push buttons on pins GP0 to GP3 let us control the helicopter. Each pin uses a pull-up, so it reads 1 when the button is up and 0 while it is pressed. This video shows the test code printing all four buttons in Thonny, and the 0s that appear as we press each one.</p>
+
+<video src="media/showing%20button%20code.mp4" controls width="560"></video>
+
+<p>Next we tested the buttons with the full rig connected, pressing them and watching how the arm responds.</p>
+
+<video src="media/proving%20buttons%20work.mp4" controls width="560"></video>
+
+<h2>Target angle control</h2>
+
+<p>The buttons set a target angle for the arm. Thonny prints the target, the actual angle from the potentiometer, the error between them, and the power sent to the motor, so we can check that the controller is pushing the arm toward the target. In this video we explain how the target angle works.</p>
+
+<video src="media/target%20angle%20expltn.mp4" controls width="560"></video>
 
 </body>
 </html>
