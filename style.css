@@ -1,3 +1,6 @@
+/* Font: Nunito, a free rounded font from Google Fonts (Open Font License) */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap");
+
 /* Background: cotton candy gradient */
 html {
   min-height: 100%;
@@ -9,10 +12,12 @@ html {
 
 /* The page itself: a white rounded card that floats in when it loads */
 body {
+  box-sizing: border-box;
+  min-height: calc(100vh - 48px);
   max-width: 700px;
   margin: 24px auto;
   padding: 24px 28px;
-  font-family: ui-rounded, system-ui, sans-serif;
+  font-family: "Nunito", ui-rounded, system-ui, sans-serif;
   line-height: 1.6;
   color: #3d3a4f;
   background: rgba(255, 255, 255, 0.82);
@@ -97,6 +102,20 @@ a:focus-visible {
 ::selection {
   color: #3d3a4f;
   background: #f7c6dc;
+}
+
+/* Overview page: everything centered */
+.overview {
+  text-align: center;
+}
+
+.overview ul {
+  padding-left: 0;
+  list-style-position: inside;
+}
+
+.overview li {
+  margin-bottom: 10px;
 }
 
 /* Photos and videos: rounded, and lift a little when you hover */
