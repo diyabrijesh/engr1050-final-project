@@ -1,28 +1,86 @@
+/* Background: cotton candy gradient with soft floating bubbles */
 html {
   min-height: 100%;
   padding: 0 12px;
-  background: linear-gradient(135deg, #ffe4ef, #e3f0ff);
+  background:
+    radial-gradient(circle at 8% 18%, rgba(255, 255, 255, 0.55) 0 70px, transparent 71px),
+    radial-gradient(circle at 88% 12%, rgba(255, 255, 255, 0.45) 0 45px, transparent 46px),
+    radial-gradient(circle at 92% 70%, rgba(255, 255, 255, 0.5) 0 90px, transparent 91px),
+    radial-gradient(circle at 12% 85%, rgba(255, 255, 255, 0.4) 0 55px, transparent 56px),
+    linear-gradient(135deg, #ffe4ef, #e3f0ff);
   background-attachment: fixed;
+  scroll-behavior: smooth;
 }
 
+/* The page itself: a white rounded card that floats in when it loads */
 body {
   max-width: 700px;
   margin: 24px auto;
   padding: 24px 28px;
-  font-family: system-ui, sans-serif;
+  font-family: ui-rounded, system-ui, sans-serif;
   line-height: 1.6;
   color: #3d3a4f;
-  background: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.82);
   border-radius: 24px;
+  box-shadow: 0 8px 30px rgba(194, 91, 138, 0.12);
+  animation: float-in 0.6s ease-out;
 }
 
-h1 {
-  color: #c25b8a;
-  text-align: center;
+@keyframes float-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
+/* Nav: bubble buttons in a bar that stays at the top as you scroll */
 body > p:first-of-type {
-  text-align: center;
+  position: sticky;
+  top: 10px;
+  z-index: 1;
+  width: fit-content;
+  margin: 0 auto 16px;
+  padding: 6px;
+  color: transparent;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(79, 120, 181, 0.15);
+}
+
+body > p:first-of-type a {
+  display: inline-block;
+  padding: 4px 14px;
+  color: #a8436f;
+  background: #ffe4ef;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+body > p:first-of-type a:hover {
+  background: #f7c6dc;
+  transform: translateY(-2px);
+}
+
+/* Headings */
+h1 {
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+  color: #c25b8a;
+}
+
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  h1 {
+    background: linear-gradient(90deg, #c25b8a, #4f78b5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 h2 {
@@ -36,9 +94,39 @@ a {
   color: #c25b8a;
 }
 
+a:focus-visible {
+  outline: 3px solid #b9d6ff;
+  outline-offset: 2px;
+}
+
+::selection {
+  color: #3d3a4f;
+  background: #f7c6dc;
+}
+
+/* Photos and videos: rounded, and lift a little when you hover */
 img, video {
   max-width: 100%;
   height: auto;
+  vertical-align: top;
   border: 3px solid #f7c6dc;
-  border-radius: 12px;
+  border-radius: 16px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+img:hover, video:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(79, 120, 181, 0.2);
+}
+
+/* Turn off movement for people who set "reduce motion" on their device */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
 }
